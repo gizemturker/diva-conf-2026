@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>Anthropic Patterns × Production Test</title>
+<style>
+  /* ============================================================
+     Diva Conf 2026 — Production Test Dashboard
+     3-Pattern Comparison: Anthropic Building Effective Agents
+     ============================================================ */
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --cream: #F5F1E8;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --ink-faint: #8A8A8A;
+    --rule: #D9D2C3;
+    
+    --blue: #3F6FB7;       /* Pattern 1 - Workflow */
+    --indigo: #5A6FB7;     /* Pattern 2 - Routing */
+    --orange: #D97844;     /* Pattern 3 - Pure Agent */
+    
+    --success: #5A8C5A;
+    --fail: #C45F5F;
+    --gold: #B8860B;
+  }
+
+  html, body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .num {
+    font-family: "SF Mono", "Monaco", "Consolas", "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+
+  .container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 48px 64px;
+  }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+
+  header.main-header {
+    margin-bottom: 48px;
+    text-align: center;
+  }
+
+  header.main-header .eyebrow {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  header.main-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+
+  header.main-header .subtitle {
+    font-size: 20px;
+    color: var(--ink-soft);
+    font-weight: 400;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header.main-header .controls {
+    margin-top: 28px;
+  }
+
+  header.main-header button {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s ease;
+  }
+
+  header.main-header button:hover {
+    opacity: 0.85;
+  }
+
+  header.main-header button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* ============================================================
+     PATTERNS GRID
+     ============================================================ */
+
+  .patterns-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+
+  .pattern-card {
+    background: rgba(255, 255, 255, 0.55);
+    border: 2px solid var(--ink);
+    padding: 32px 28px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .pattern-card.p1 { border-color: var(--blue); }
+  .pattern-card.p2 { border-color: var(--indigo); }
+  .pattern-card.p3 { border-color: var(--orange); }
+
+  .pattern-card.active {
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .pattern-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pattern-header .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .pattern-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .pattern-card.p1 .pattern-header h2 { color: var(--blue); }
+  .pattern-card.p2 .pattern-header h2 { color: var(--indigo); }
+  .pattern-card.p3 .pattern-header h2 { color: var(--orange); }
+
+  .pattern-header .arch {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-family: "SF Mono", monospace;
+    line-height: 1.4;
+  }
+
+  /* Progress section */
+  .progress-section {
+    margin-bottom: 24px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .progress-label .num {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--rule);
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.15s ease-out;
+  }
+
+  .p1 .progress-bar-fill { background: var(--blue); }
+  .p2 .progress-bar-fill { background: var(--indigo); }
+  .p3 .progress-bar-fill { background: var(--orange); }
+
+  /* Counters */
+  .counters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .counter-box {
+    text-align: center;
+    padding: 16px 8px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--rule);
+  }
+
+  .counter-box .value {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .counter-box.success .value { color: var(--success); }
+  .counter-box.fail .value { color: var(--fail); }
+
+  .counter-box .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  /* Tier breakdown */
+  .tiers {
+    margin-bottom: 24px;
+  }
+
+  .tiers-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .tier-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 50px;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .tier-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.5px;
+  }
+
+  .tier-bar {
+    height: 12px;
+    background: var(--rule);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .tier-bar-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease-out;
+  }
+
+  .p1 .tier-bar-fill { background: var(--blue); }
+  .p2 .tier-bar-fill { background: var(--indigo); }
+  .p3 .tier-bar-fill { background: var(--orange); }
+
+  .tier-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  /* Metrics row */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .metric {
+    text-align: center;
+  }
+
+  .metric-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     COMPARISON TABLE
+     ============================================================ */
+
+  .comparison-section {
+    background: rgba(255, 255, 255, 0.55);
+    border: 2px solid var(--ink);
+    padding: 40px 48px;
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .comparison-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .comparison-section h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  table.comparison {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  table.comparison th,
+  table.comparison td {
+    padding: 14px 12px;
+    text-align: right;
+    font-size: 15px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  table.comparison th:first-child,
+  table.comparison td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  table.comparison thead th {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-faint);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+  }
+
+  table.comparison thead th.p1 { color: var(--blue); }
+  table.comparison thead th.p2 { color: var(--indigo); }
+  table.comparison thead th.p3 { color: var(--orange); }
+
+  table.comparison .row-highlight td {
+    background: rgba(184, 134, 11, 0.08);
+    font-weight: 700;
+  }
+
+  table.comparison .row-highlight td:first-child {
+    color: var(--gold);
+  }
+
+  /* ============================================================
+     PRODUCTION EXTRAPOLATION
+     ============================================================ */
+
+  .extrapolation-section {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px;
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .extrapolation-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .extrapolation-section .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .extrapolation-section h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    color: var(--cream);
+  }
+
+  .extrapolation-section .citation {
+    font-size: 14px;
+    color: rgba(245, 241, 232, 0.6);
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .extrapolation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .extrap-card {
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid;
+  }
+
+  .extrap-card.p1 { border-left-color: var(--blue); }
+  .extrap-card.p2 { border-left-color: var(--indigo); }
+  .extrap-card.p3 { border-left-color: var(--orange); }
+
+  .extrap-card .pattern-name {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: rgba(245, 241, 232, 0.7);
+  }
+
+  .extrap-card .amount {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .extrap-card.p1 .amount { color: var(--blue); }
+  .extrap-card.p2 .amount { color: var(--indigo); }
+  .extrap-card.p3 .amount { color: var(--orange); }
+
+  .extrap-card .period {
+    font-size: 12px;
+    color: rgba(245, 241, 232, 0.5);
+  }
+
+  .delta-row {
+    border-top: 1px solid rgba(245, 241, 232, 0.2);
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .delta-card {
+    text-align: center;
+  }
+
+  .delta-card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(245, 241, 232, 0.6);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .delta-card .amount {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+
+  footer {
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+  }
+
+  footer .chain {
+    margin-bottom: 8px;
+  }
+
+  footer .chain strong {
+    color: var(--ink-soft);
+  }
+
+  footer .repo {
+    font-family: "SF Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+
+  /* ============================================================
+     STATIC vs ANIMATED states
+     ============================================================ */
+
+  .static-result .progress-bar-fill { width: 100%; }
+  .static-result .pattern-card { opacity: 1; }
+  .static-result .comparison-section,
+  .static-result .extrapolation-section {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="main-header">
+    <div class="eyebrow">Diva Conf 2026 · Production Validation</div>
+    <h1>Anthropic Patterns × Production Test</h1>
+    <p class="subtitle">
+      100 customer support tickets · Claude Haiku 4.5 · Same data, same model. <strong>Only architecture varies.</strong>
+    </p>
+    <div class="controls">
+      <button id="runBtn" onclick="startAnimation()">Run Test</button>
+      <button id="resetBtn" onclick="resetView()" style="margin-left: 12px; background: transparent; color: var(--ink); border: 1px solid var(--ink);">Reset</button>
+    </div>
+  </header>
+
+  <!-- ============== PATTERNS GRID ============== -->
+  <main class="patterns-grid">
+
+    <!-- PATTERN 1 -->
+    <section class="pattern-card p1" id="card-p1">
+      <header class="pattern-header">
+        <div class="label">Pattern 1</div>
+        <h2>Prompt Chaining</h2>
+        <div class="arch">Edge → Intent → Gate → Route → Reply</div>
+      </header>
+
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Processing tickets</span>
+          <span><span class="num" id="p1-progress-num">0</span>/100</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar-fill" id="p1-bar"></div></div>
+      </div>
+
+      <div class="counters">
+        <div class="counter-box success">
+          <div class="value num" id="p1-correct">0</div>
+          <div class="label">Correct</div>
+        </div>
+        <div class="counter-box fail">
+          <div class="value num" id="p1-wrong">0</div>
+          <div class="label">Wrong</div>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <div class="tiers-title">Accuracy by Tier</div>
+        <div class="tier-row">
+          <span class="tier-name">EASY</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p1-easy-bar"></div></div>
+          <span class="tier-value num" id="p1-easy-val">0%</span>
+        </div>
+        <div class="tier-row">
+          <span class="tier-name">MEDIUM</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p1-medium-bar"></div></div>
+          <span class="tier-value num" id="p1-medium-val">0%</span>
+        </div>
+        <div class="tier-row">
+          <span class="tier-name">HARD</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p1-hard-bar"></div></div>
+          <span class="tier-value num" id="p1-hard-val">0%</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-value num" id="p1-cost">$0.00</div>
+          <div class="metric-label">Cost (100t)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value num" id="p1-calls">0</div>
+          <div class="metric-label">LLM Calls</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value num" id="p1-latency">0.0s</div>
+          <div class="metric-label">Avg Latency</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATTERN 2 -->
+    <section class="pattern-card p2" id="card-p2">
+      <header class="pattern-header">
+        <div class="label">Pattern 2</div>
+        <h2>Routing</h2>
+        <div class="arch">Router LLM → Domain Specialist</div>
+      </header>
+
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Processing tickets</span>
+          <span><span class="num" id="p2-progress-num">0</span>/100</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar-fill" id="p2-bar"></div></div>
+      </div>
+
+      <div class="counters">
+        <div class="counter-box success">
+          <div class="value num" id="p2-correct">0</div>
+          <div class="label">Correct</div>
+        </div>
+        <div class="counter-box fail">
+          <div class="value num" id="p2-wrong">0</div>
+          <div class="label">Wrong</div>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <div class="tiers-title">Accuracy by Tier</div>
+        <div class="tier-row">
+          <span class="tier-name">EASY</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p2-easy-bar"></div></div>
+          <span class="tier-value num" id="p2-easy-val">0%</span>
+        </div>
+        <div class="tier-row">
+          <span class="tier-name">MEDIUM</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p2-medium-bar"></div></div>
+          <span class="tier-value num" id="p2-medium-val">0%</span>
+        </div>
+        <div class="tier-row">
+          <span class="tier-name">HARD</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p2-hard-bar"></div></div>
+          <span class="tier-value num" id="p2-hard-val">0%</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-value num" id="p2-cost">$0.00</div>
+          <div class="metric-label">Cost (100t)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value num" id="p2-calls">0</div>
+          <div class="metric-label">LLM Calls</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value num" id="p2-latency">0.0s</div>
+          <div class="metric-label">Avg Latency</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATTERN 3 -->
+    <section class="pattern-card p3" id="card-p3">
+      <header class="pattern-header">
+        <div class="label">Pattern 3 (Pure Agent)</div>
+        <h2>Agent</h2>
+        <div class="arch">Intent → Entities → Policy → Reply → Action</div>
+      </header>
+
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Processing tickets</span>
+          <span><span class="num" id="p3-progress-num">0</span>/100</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar-fill" id="p3-bar"></div></div>
+      </div>
+
+      <div class="counters">
+        <div class="counter-box success">
+          <div class="value num" id="p3-correct">0</div>
+          <div class="label">Correct</div>
+        </div>
+        <div class="counter-box fail">
+          <div class="value num" id="p3-wrong">0</div>
+          <div class="label">Wrong</div>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <div class="tiers-title">Accuracy by Tier</div>
+        <div class="tier-row">
+          <span class="tier-name">EASY</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p3-easy-bar"></div></div>
+          <span class="tier-value num" id="p3-easy-val">0%</span>
+        </div>
+        <div class="tier-row">
+          <span class="tier-name">MEDIUM</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p3-medium-bar"></div></div>
+          <span class="tier-value num" id="p3-medium-val">0%</span>
+        </div>
+        <div class="tier-row">
+          <span class="tier-name">HARD</span>
+          <div class="tier-bar"><div class="tier-bar-fill" id="p3-hard-bar"></div></div>
+          <span class="tier-value num" id="p3-hard-val">0%</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-value num" id="p3-cost">$0.00</div>
+          <div class="metric-label">Cost (100t)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value num" id="p3-calls">0</div>
+          <div class="metric-label">LLM Calls</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value num" id="p3-latency">0.0s</div>
+          <div class="metric-label">Avg Latency</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============== COMPARISON TABLE ============== -->
+  <section class="comparison-section" id="comparison">
+    <h3>Three Patterns, One Picture</h3>
+    <table class="comparison">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th class="p1">Pattern 1<br>Chaining</th>
+          <th class="p2">Pattern 2<br>Routing</th>
+          <th class="p3">Pattern 3<br>Pure Agent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Overall Accuracy</td>
+          <td class="num"><strong>77%</strong></td>
+          <td class="num">66%</td>
+          <td class="num">64%</td>
+        </tr>
+        <tr>
+          <td>EASY tier</td>
+          <td class="num">75%</td>
+          <td class="num">70%</td>
+          <td class="num">75%</td>
+        </tr>
+        <tr>
+          <td>MEDIUM tier</td>
+          <td class="num">68%</td>
+          <td class="num">48%</td>
+          <td class="num">52%</td>
+        </tr>
+        <tr class="row-highlight">
+          <td>HARD tier ←</td>
+          <td class="num"><strong>100%</strong></td>
+          <td class="num">80%</td>
+          <td class="num">40%</td>
+        </tr>
+        <tr>
+          <td>LLM calls (100 tkt)</td>
+          <td class="num">133</td>
+          <td class="num">200</td>
+          <td class="num">474</td>
+        </tr>
+        <tr>
+          <td>Avg tokens / ticket</td>
+          <td class="num">257</td>
+          <td class="num">372</td>
+          <td class="num">735</td>
+        </tr>
+        <tr>
+          <td>Avg latency / ticket</td>
+          <td class="num">2.4s</td>
+          <td class="num">1.8s</td>
+          <td class="num">7.5s</td>
+        </tr>
+        <tr>
+          <td>Cost (100 tkt)</td>
+          <td class="num">$0.057</td>
+          <td class="num">$0.082</td>
+          <td class="num">$0.162</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============== PRODUCTION EXTRAPOLATION ============== -->
+  <section class="extrapolation-section" id="extrapolation">
+    <div class="eyebrow">Production Extrapolation</div>
+    <h3>1 Million Tickets / Month</h3>
+    <p class="citation">— per Barry Zhang, Anthropic AI Engineer Summit 2025</p>
+
+    <div class="extrapolation-grid">
+      <div class="extrap-card p1">
+        <div class="pattern-name">Pattern 1 — Chaining</div>
+        <div class="amount num">$566</div>
+        <div class="period">per month</div>
+      </div>
+      <div class="extrap-card p2">
+        <div class="pattern-name">Pattern 2 — Routing</div>
+        <div class="amount num">$818</div>
+        <div class="period">per month</div>
+      </div>
+      <div class="extrap-card p3">
+        <div class="pattern-name">Pattern 3 — Pure Agent</div>
+        <div class="amount num">$1,617</div>
+        <div class="period">per month</div>
+      </div>
+    </div>
+
+    <div class="delta-row">
+      <div class="delta-card">
+        <div class="label">Annual Delta (P3 − P1)</div>
+        <div class="amount num">+$12,612</div>
+      </div>
+      <div class="delta-card">
+        <div class="label">Same model. Same data. Architecture only.</div>
+        <div class="amount num">2.85×</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer>
+    <div class="chain">
+      <strong>Authority Chain:</strong>
+      Anthropic "Building Effective Agents" · Dec 2024 →
+      LangChain Lance Martin tutorial · Jan 2025 →
+      Production validation · Diva Conf 2026
+    </div>
+    <div class="repo">github.com/gizemturkerr/diva-conf-2026 · @gizemturkerr</div>
+  </footer>
+
+</div>
+
+<script>
+  // ============================================================
+  // DATA — embedded from combined_summary.json
+  // ============================================================
+  const DATA = {
+    p1: {
+      total: 100, correct: 77, wrong: 23,
+      easy: 75, medium: 68, hard: 100,
+      easyTotal: 60, mediumTotal: 25, hardTotal: 15,
+      easyCorrect: 45, mediumCorrect: 17, hardCorrect: 15,
+      cost: 0.057, calls: 133, latency: 2.4,
+      // animation pacing — Pattern 1 finishes in ~10s
+      duration: 10000
+    },
+    p2: {
+      total: 100, correct: 66, wrong: 34,
+      easy: 70, medium: 48, hard: 80,
+      easyTotal: 60, mediumTotal: 25, hardTotal: 15,
+      easyCorrect: 42, mediumCorrect: 12, hardCorrect: 12,
+      cost: 0.082, calls: 200, latency: 1.8,
+      // Pattern 2 has lower latency, faster animation
+      duration: 9000
+    },
+    p3: {
+      total: 100, correct: 64, wrong: 36,
+      easy: 75, medium: 52, hard: 40,
+      easyTotal: 60, mediumTotal: 25, hardTotal: 15,
+      easyCorrect: 45, mediumCorrect: 13, hardCorrect: 6,
+      cost: 0.162, calls: 474, latency: 7.5,
+      // Pattern 3 is slowest (7.5s real avg) — slowest animation
+      duration: 14000
+    }
+  };
+
+  // ============================================================
+  // ANIMATION ENGINE
+  // ============================================================
+  let animationRunning = false;
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function animateNumber(element, from, to, duration, formatter) {
+    const start = performance.now();
+    formatter = formatter || ((v) => Math.round(v));
+
+    function tick(now) {
+      const elapsed = now - start;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = easeOutCubic(t);
+      const value = from + (to - from) * eased;
+      element.textContent = formatter(value);
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function animateBar(element, fromPct, toPct, duration) {
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = easeOutCubic(t);
+      const value = fromPct + (toPct - fromPct) * eased;
+      element.style.width = value + '%';
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function animatePattern(prefix, data) {
+    const card = document.getElementById('card-' + prefix);
+    card.classList.add('active');
+
+    // Progress bar
+    animateBar(document.getElementById(prefix + '-bar'), 0, 100, data.duration);
+
+    // Progress number
+    animateNumber(document.getElementById(prefix + '-progress-num'), 0, data.total, data.duration);
+
+    // Correct/Wrong counters
+    animateNumber(document.getElementById(prefix + '-correct'), 0, data.correct, data.duration);
+    animateNumber(document.getElementById(prefix + '-wrong'), 0, data.wrong, data.duration);
+
+    // Tier bars (start mid-animation, finish at duration)
+    const tierDelay = data.duration * 0.3;
+    const tierDuration = data.duration * 0.7;
+
+    setTimeout(() => {
+      animateBar(document.getElementById(prefix + '-easy-bar'), 0, data.easy, tierDuration);
+      animateNumber(document.getElementById(prefix + '-easy-val'), 0, data.easy, tierDuration, v => Math.round(v) + '%');
+    }, tierDelay);
+
+    setTimeout(() => {
+      animateBar(document.getElementById(prefix + '-medium-bar'), 0, data.medium, tierDuration);
+      animateNumber(document.getElementById(prefix + '-medium-val'), 0, data.medium, tierDuration, v => Math.round(v) + '%');
+    }, tierDelay + 400);
+
+    setTimeout(() => {
+      animateBar(document.getElementById(prefix + '-hard-bar'), 0, data.hard, tierDuration);
+      animateNumber(document.getElementById(prefix + '-hard-val'), 0, data.hard, tierDuration, v => Math.round(v) + '%');
+    }, tierDelay + 800);
+
+    // Metrics (animate to final values)
+    animateNumber(document.getElementById(prefix + '-cost'), 0, data.cost, data.duration,
+      v => '$' + v.toFixed(3));
+    animateNumber(document.getElementById(prefix + '-calls'), 0, data.calls, data.duration);
+    animateNumber(document.getElementById(prefix + '-latency'), 0, data.latency, data.duration,
+      v => v.toFixed(1) + 's');
+
+    setTimeout(() => card.classList.remove('active'), data.duration + 500);
+  }
+
+  function startAnimation() {
+    if (animationRunning) return;
+    animationRunning = true;
+
+    document.getElementById('runBtn').disabled = true;
+
+    // All three patterns start simultaneously (parallel test)
+    animatePattern('p1', DATA.p1);
+    animatePattern('p2', DATA.p2);
+    animatePattern('p3', DATA.p3);
+
+    // Comparison table fades in after slowest pattern completes
+    const maxDuration = Math.max(DATA.p1.duration, DATA.p2.duration, DATA.p3.duration);
+
+    setTimeout(() => {
+      document.getElementById('comparison').classList.add('visible');
+    }, maxDuration + 500);
+
+    // Production extrapolation fades in 2s after comparison
+    setTimeout(() => {
+      document.getElementById('extrapolation').classList.add('visible');
+    }, maxDuration + 2500);
+
+    // Re-enable button after full animation
+    setTimeout(() => {
+      animationRunning = false;
+      document.getElementById('runBtn').disabled = false;
+    }, maxDuration + 4000);
+  }
+
+  function resetView() {
+    if (animationRunning) return;
+
+    ['p1', 'p2', 'p3'].forEach(prefix => {
+      document.getElementById(prefix + '-bar').style.width = '0%';
+      document.getElementById(prefix + '-progress-num').textContent = '0';
+      document.getElementById(prefix + '-correct').textContent = '0';
+      document.getElementById(prefix + '-wrong').textContent = '0';
+      ['easy', 'medium', 'hard'].forEach(tier => {
+        document.getElementById(`${prefix}-${tier}-bar`).style.width = '0%';
+        document.getElementById(`${prefix}-${tier}-val`).textContent = '0%';
+      });
+      document.getElementById(prefix + '-cost').textContent = '$0.00';
+      document.getElementById(prefix + '-calls').textContent = '0';
+      document.getElementById(prefix + '-latency').textContent = '0.0s';
+    });
+
+    document.getElementById('comparison').classList.remove('visible');
+    document.getElementById('extrapolation').classList.remove('visible');
+  }
+
+  // ============================================================
+  // KEYBOARD SHORTCUTS
+  // ============================================================
+  document.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (!animationRunning) startAnimation();
+    }
+    if (e.key === 'r' || e.key === 'R') {
+      resetView();
+    }
+    // 's' shows static result instantly (no animation)
+    if (e.key === 's' || e.key === 'S') {
+      document.body.classList.add('static-result');
+      ['p1', 'p2', 'p3'].forEach(prefix => {
+        const data = DATA[prefix];
+        document.getElementById(prefix + '-bar').style.width = '100%';
+        document.getElementById(prefix + '-progress-num').textContent = data.total;
+        document.getElementById(prefix + '-correct').textContent = data.correct;
+        document.getElementById(prefix + '-wrong').textContent = data.wrong;
+        document.getElementById(`${prefix}-easy-bar`).style.width = data.easy + '%';
+        document.getElementById(`${prefix}-easy-val`).textContent = data.easy + '%';
+        document.getElementById(`${prefix}-medium-bar`).style.width = data.medium + '%';
+        document.getElementById(`${prefix}-medium-val`).textContent = data.medium + '%';
+        document.getElementById(`${prefix}-hard-bar`).style.width = data.hard + '%';
+        document.getElementById(`${prefix}-hard-val`).textContent = data.hard + '%';
+        document.getElementById(prefix + '-cost').textContent = '$' + data.cost.toFixed(3);
+        document.getElementById(prefix + '-calls').textContent = data.calls;
+        document.getElementById(prefix + '-latency').textContent = data.latency.toFixed(1) + 's';
+      });
+      document.getElementById('comparison').classList.add('visible');
+      document.getElementById('extrapolation').classList.add('visible');
+    }
+  });
+
+</script>
+
+</body>
+</html>

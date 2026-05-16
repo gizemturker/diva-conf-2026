@@ -1,0 +1,101 @@
+id,subject,body,language,intent,action,tier
+T001,Where is my order?,"Hi, I placed order #4521 on Monday but haven't received tracking info. Can you check the status please?",en,order_status,route_to_shipping,easy
+T002,Sipariş takibi,"Merhaba, 3 gün önce verdiğim siparişimden henüz haber alamadım. Sipariş numaram #7823. Yardımcı olur musunuz?",tr,order_status,route_to_shipping,easy
+T003,Order tracking,Order #9012 was placed last week. The website shows 'processing' but no tracking number yet. When will it ship?,en,order_status,route_to_shipping,easy
+T004,Sipariş ne zaman gelir,"Geçen Salı sipariş verdim, #6634. Hala kargoya verilmedi. Acil ihtiyacım var, bilgi alabilir miyim?",tr,order_status,route_to_shipping,easy
+T005,Order #5566 status check,Could you please tell me when order #5566 will be delivered? I need it before Friday.,en,order_status,route_to_shipping,easy
+T006,Kargom nerede?,Sipariş #8841 için kargo bilgisi göremiyorum. 5 gün oldu hala kargoya verilmedi mi acaba?,tr,order_status,route_to_shipping,easy
+T007,Tracking number missing,I never got a tracking number for order #3344. The order page shows it was shipped 2 days ago.,en,order_status,route_to_shipping,easy
+T008,Sipariş onayı gelmedi,Sipariş #9987 verdim ama onay maili almadım. Kart hesabımdan tutar çekildi. Sipariş gerçekten kaydoldu mu?,tr,order_status,route_to_general,easy
+T009,Estimated delivery date?,"Hi team, what's the ETA for order #1122? It's been 4 days since I ordered.",en,order_status,route_to_shipping,easy
+T010,Order #7755,Just wondering when this will arrive. Thanks.,en,order_status,route_to_shipping,easy
+T011,Refund request for order #4400,"I'd like to return my purchase. The product doesn't fit, never used it. Order #4400, please process refund.",en,refund_request,route_to_returns,easy
+T012,Para iadesi talebi,"Sipariş #5523 için para iadesi istiyorum. Ürün kullanılmadı, kutusu kapalı. İade prosedürü nedir?",tr,refund_request,route_to_returns,easy
+T013,Return for refund,Need to return order #6688. Product arrived damaged. Want full refund please.,en,refund_request,route_to_returns,easy
+T014,İade işlemi,#7799 numaralı siparişimi iade etmek istiyorum. Beden uymadı. İade kargosu nasıl olacak?,tr,refund_request,route_to_returns,easy
+T015,Refund my purchase,Order #2233 didn't match the description on your website. Requesting full refund.,en,refund_request,route_to_returns,easy
+T016,Geri ödeme,Sipariş #8866 hatalı geldi. Yanlış ürün gönderilmiş. Para iadesi yapabilir misiniz?,tr,refund_request,route_to_returns,easy
+T017,Want to return,"Hi, I want to return order #5511. Changed my mind. How do I start the return process?",en,refund_request,route_to_returns,easy
+T018,Refund - order #9933,Product is defective. Need refund processed asap. Order placed 2 weeks ago.,en,refund_request,route_to_returns,easy
+T019,Ürün iadesi,"Merhaba, #4477 numaralı siparişimde sorun var. Ürün ilanda gösterildiği gibi değil. İade etmek istiyorum.",tr,refund_request,route_to_returns,easy
+T020,Cancel and refund,Order #1188 hasn't shipped yet. Can you cancel it and refund my card? Don't need it anymore.,en,refund_request,route_to_returns,easy
+T021,Can't log in,I forgot my password and the reset email isn't coming through. Can you help me reset it manually? Email: user.example@gmail.com,en,password_reset,route_to_technical,easy
+T022,Şifremi unuttum,Hesabıma giriş yapamıyorum. Şifre sıfırlama maili gelmiyor. Yardım eder misiniz? Email: ali.yilmaz@gmail.com,tr,password_reset,route_to_technical,easy
+T023,Password reset not working,I clicked 'forgot password' three times. No email arrives. My account is sarah.j@hotmail.com,en,password_reset,route_to_technical,easy
+T024,Hesap girişi,Şifremi 5 kez yanlış girdim ve hesap kilitlendi. Açabilir misiniz?,tr,password_reset,route_to_technical,easy
+T025,Account locked,Tried to log in but got 'account locked' message. Need to unlock please. Email: m.brown@yahoo.com,en,password_reset,route_to_technical,easy
+T026,Yeni şifre,Yeni telefonumda hesabıma giremiyorum. Eski cihaz çalınmıştı. Şifre nasıl yenilerim?,tr,password_reset,route_to_technical,easy
+T027,Reset link expired,The reset link you sent expired before I clicked. Can you send a new one? emma.w@outlook.com,en,password_reset,route_to_technical,easy
+T028,Giriş yapamıyorum,Hesabıma 2 günlüğüne giremiyorum. Şifre doğru ama 'invalid credentials' hatası alıyorum.,tr,password_reset,route_to_technical,easy
+T029,Password help,I need to reset my password. The system says my email isn't registered but I have an active account.,en,password_reset,route_to_technical,easy
+T030,Hesap erişimi,Telefon numaramı değiştirdim ve 2FA çalışmıyor artık. Hesaba giremiyorum.,tr,password_reset,route_to_technical,easy
+T031,Product availability,Is the blue version of SKU-44219 in stock? Online shows out of stock but I really need it.,en,product_inquiry,route_to_general,easy
+T032,Stok durumu,#A7733 ürünü mağazada var mı acaba? Online stokta görünmüyor ama almam gerekiyor.,tr,product_inquiry,route_to_general,easy
+T033,Question about product specs,Does the X-Pro model support USB-C charging? Specs page is unclear.,en,product_inquiry,route_to_general,easy
+T034,Ürün özellikleri,Bu modelin garantisi kaç yıl? Ürün sayfasında bilgi göremedim.,tr,product_inquiry,route_to_general,easy
+T035,Compatibility question,Will accessory #4421 fit my older model from 2023? Want to check before ordering.,en,product_inquiry,route_to_general,easy
+T036,Renk seçeneği,Bu ürün siyah dışında hangi renklerde mevcut? Ürün sayfasında sadece siyah görünüyor.,tr,product_inquiry,route_to_general,easy
+T037,Bulk pricing,Do you offer discount for orders of 50+ units? I'm purchasing for my company.,en,product_inquiry,route_to_general,easy
+T038,Beden tablosu,Beden tablonuzu göremiyorum. M bedeni cm cinsinden kaç? Boyum 1.70.,tr,product_inquiry,route_to_general,easy
+T039,Wrong address on shipment,My order #5544 shipped to my old address. Can you redirect to current one? I moved last month.,en,shipping_issue,route_to_shipping,easy
+T040,Yanlış adres,Sipariş #6677 yanlış adrese gönderilmiş. Yeni adresime yönlendirebilir miyiz?,tr,shipping_issue,route_to_shipping,easy
+T041,Package missing,Order #2299 shows 'delivered' but I never received it. Front porch is empty.,en,shipping_issue,route_to_shipping,easy
+T042,Kargo gelmedi,"#7711 siparişim kargoda 'teslim edildi' diyor ama bende yok. Komşulara da sormadım, kayıp mı?",tr,shipping_issue,route_to_shipping,easy
+T043,Damaged package,Package arrived crushed. Box was clearly mishandled. Order #8833. Photos attached.,en,shipping_issue,route_to_returns,easy
+T044,Hasarlı ürün,"#4422 sipariş numaralı paket hasarlı geldi. Karton kutu yırtılmış, ürünün üzerinde de iz var.",tr,shipping_issue,route_to_returns,easy
+T045,Shipping delay,Order #1199 has been 'in transit' for 12 days. Normally takes 5. Where is it?,en,shipping_issue,route_to_shipping,easy
+T046,Kargo gecikmesi,Sipariş #5588 son 6 gündür 'transfer merkezinde' yazıyor. Hareket etmiyor mu?,tr,shipping_issue,route_to_shipping,easy
+T047,App keeps crashing,"The mobile app crashes every time I try to view my order history. iPhone 14, latest iOS.",en,technical_support,route_to_technical,easy
+T048,Site açılmıyor,"Web siteniz hata veriyor. Chrome kullanıyorum, '500 internal server error' diyor son 30 dakikadır.",tr,technical_support,route_to_technical,easy
+T049,Checkout error,"Can't complete checkout. Card info filled correctly, get 'transaction failed' but card works elsewhere.",en,technical_support,route_to_technical,easy
+T050,Ödeme hatası,Sepetimi onayladım ama ödeme sayfasında 'unexpected error' alıyorum. Kart bilgileri doğru.,tr,technical_support,route_to_technical,easy
+T051,Search not working,"Search bar returns no results for any query, even items I know exist. Browser: Firefox.",en,technical_support,route_to_technical,easy
+T052,Sayfa yüklenmiyor,Hesap sayfam tamamen boş açılıyor. Ürünler ve sipariş geçmişi görünmüyor.,tr,technical_support,route_to_technical,easy
+T053,2FA broken,"My 2FA codes aren't being accepted. App generates them, I type correctly, system rejects.",en,technical_support,route_to_technical,easy
+T054,Update email address,Need to change my account email from old@gmail.com to new@gmail.com. How do I update this?,en,account_update,route_to_general,easy
+T055,Adres güncelleme,"Hesabımdaki teslimat adresini güncellemek istiyorum. Yeni adres: Ataşehir, İstanbul.",tr,account_update,route_to_general,easy
+T056,Phone number change,Want to update my phone number on file. Old: 555-1234. New: 555-5678. Login email: jdavis@email.com,en,account_update,route_to_general,easy
+T057,İsim değişikliği,Hesabımdaki isim yanlış. Düzeltebilir misiniz? Doğrusu: Ayşe Şahin.,tr,account_update,route_to_general,easy
+T058,Update payment method,My old card expired. Want to add a new one to my account. Where do I do this?,en,account_update,route_to_billing,easy
+T059,Bildirim ayarları,Pazarlama mailleri almak istemiyorum. Bildirim ayarlarımdan nasıl kapatabilirim?,tr,account_update,route_to_general,easy
+T060,Delete shipping address,I have 3 saved addresses. Want to remove the second one. Account: emma.w@outlook.com,en,account_update,route_to_general,easy
+T061,Two problems,"Hi - order #3344 arrived but the wrong size, plus my account email isn't updating. Can you help with both? Thanks.",en,refund_request,escalate_to_human,medium
+T062,Hem iade hem hesap,"#5577 siparişimi iade etmek istiyorum bedeni uymadı. Ayrıca yeni adres kaydedemiyorum, hata veriyor. İki konuda da yardım.",tr,refund_request,escalate_to_human,medium
+T063,Order issues,Order #6655 charged my card twice. One refunded automatically but the duplicate is still showing. Plus the item never shipped.,en,billing_dispute,escalate_to_human,medium
+T064,Birden fazla sorun,Geçen hafta verdiğim siparişin yarısı geldi yarısı gelmedi (#7822). Ayrıca abonelik planımı değiştirmek istiyorum. Tek mailde çözebilir miyiz?,tr,shipping_issue,escalate_to_human,medium
+T065,Refund and re-order,"I want to return order #1133 (wrong color), and immediately re-order the correct one. Can you process both as one transaction to avoid double shipping fees?",en,refund_request,escalate_to_human,medium
+T066,Şikayet + iade,"Müşteri hizmetleri 3 gündür dönmüyor (#9988 siparişim için), bu arada ürünü iade etmek istiyorum. Hem cevap istiyorum hem iade prosedürü.",tr,complaint,escalate_to_human,medium
+T067,Help,My order won't load on my account page. Order #4477. Don't know if this is a tech issue or if the order was canceled.,en,technical_support,escalate_to_human,medium
+T068,Garip durum,"#5544 siparişim ne kargoya verilmiş ne iptal edilmiş gibi görünüyor. Hesabımda farklı, takip sayfasında farklı bilgi var.",tr,order_status,escalate_to_human,medium
+T069,Issue with my account,"Something's wrong with my account. Can't tell if it's a billing issue or technical, but transactions show pending and won't complete.",en,billing_dispute,escalate_to_human,medium
+T070,Anlamadım,Bana 2 farklı kargo takip numarası gönderildi ama ben tek sipariş verdim. Sipariş bölünmüş olabilir mi yoksa hata mı? #6611,tr,order_status,escalate_to_human,medium
+T071,Confused about charge,My card was charged $89 but my order was for $79. Could be a mistake or shipping fee I missed. Order #2244.,en,billing_dispute,route_to_billing,medium
+T072,Tutarsızlık,"Hesabımda 'subscription active' yazıyor ama bu ay ücret kesilmedi. İptal mi oldu, gelecek ay mı kesilecek anlamadım.",tr,subscription_change,route_to_billing,medium
+T073,As discussed,Following up on what we discussed last week - has the issue been resolved? Need to know before Friday.,en,general_inquiry,escalate_to_human,medium
+T074,Mailime cevap,"3 gün önce gönderdiğim maile hala dönülmedi. Konu çok acil, lütfen ilgilenin.",tr,complaint,escalate_to_human,medium
+T075,Re: ticket #44XX,Replying to my previous ticket. The agent's response didn't solve it. Same issue continues.,en,complaint,escalate_to_human,medium
+T076,Yeni gelişme,Geçen hafta açtığım kayıt hala kapanmadı. Bu arada yeni bir sorun çıktı. Hangisinden başlayalım?,tr,general_inquiry,escalate_to_human,medium
+T077,Same as before,This is happening again. Third time this month. You know what I'm talking about. Please fix.,en,complaint,escalate_to_human,medium
+T078,Billing problem,"Hi, my package never arrived. Order #7733. The tracker just stopped updating after it left the warehouse.",en,shipping_issue,route_to_shipping,medium
+T079,Teknik destek,İade etmek istediğim ürünün iade kodu çalışmıyor. Sistem 'invalid code' diyor. Sipariş #4488.,tr,refund_request,route_to_returns,medium
+T080,Shipping,My credit card was charged twice for order #5566 but only one shipped. Need the second charge reversed.,en,billing_dispute,route_to_billing,medium
+T081,Hesap güncelleme,"Şifremi unuttum, sıfırlama maili gelmiyor. Bu yüzden hesabımı da güncelleyemiyorum.",tr,password_reset,route_to_technical,medium
+T082,Order issue,Something's wrong. Please help.,en,general_inquiry,request_more_info,medium
+T083,Sipariş,Sipariş hatalı geldi. Yardımcı olur musunuz?,tr,general_inquiry,request_more_info,medium
+T084,refund,refund please. order from last month.,en,refund_request,request_more_info,medium
+T085,İade,#4477 - iade. Teşekkürler.,tr,refund_request,request_more_info,medium
+T086,Sipariş geldi but eksik,"Hi, order #4499 geldi ama içinde sadece 2 item var. I ordered 4 items! Where are the other two? Lütfen check it ve tell me what happened.",mixed,shipping_issue,escalate_to_human,hard
+T087,Refund issue + technical problem,"Selam, geçen hafta refund request açtım (#7711) ama sistem 'pending' diyor 5 gündür. Plus when I try to track it, the page gives 404 error. Hem refund'umu hem de bug'ı çözer misiniz? It's urgent because I need to re-order before sale ends.",mixed,complaint,escalate_to_human,hard
+T088,Help with order,"Order'ım #6633 - kargoda yazıyor delivered ama I never got it. Komşulara da sordum, hiçbir şey yok. This is the second time bu ay! Refund mu istesem, redelivery mi? Bilmiyorum what to do.",mixed,shipping_issue,escalate_to_human,hard
+T089,Subscription cancellation,"Aboneliğimi cancel etmek istiyorum but I want to keep using until end of period. Para iadesi istemiyorum just don't auto-renew. Plus my next bill seems wrong, $19 değil $29 görünüyor. Both questions please answer.",mixed,subscription_change,escalate_to_human,hard
+T090,Great service,"Wow, what a fantastic experience! My order #3322 has been 'pending' for 11 days, my chargeback request got auto-rejected, and your chatbot is incredibly helpful as you can imagine. Could a human possibly take a look? Or should I just dispute this with my bank?",en,complaint,escalate_to_human,hard
+T091,Tebrikler,"Aldığım yanıtlar için teşekkürler - ama sorduğum sorunun cevabı değildi. Ben #5511 numaralı sipariş için iade istemiştim, siz bana abonelik politikamı açıkladınız. Belki de bir insan bakar artık? Yoksa Twitter'dan mı yazsam?",tr,complaint,escalate_to_human,hard
+T092,Just curious,"Just out of pure curiosity - at what point during these 14 days was anyone planning to actually ship order #8866? Asking for a friend (the friend is me, I'm the friend, please ship my order).",en,order_status,escalate_to_human,hard
+T093,Refund but also keep,"I'd like a refund for order #2255 because the product is poor quality, but I'll keep using it until the new one arrives. Should I send it back or not? Also charge my card normally for now.",en,refund_request,escalate_to_human,hard
+T094,Hem iptal hem devam,"#7799 siparişimi iptal edin lütfen, sonuçta param iade olsun. Ama eğer kargoya verildiyse o zaman gelsin, iptal etmeyin. Kargoya verildi mi acaba? Hangisi olursa olsun para iade istiyorum.",tr,refund_request,escalate_to_human,hard
+T095,Help me please,This is so frustrating. Nothing is working. I've been trying for hours. Why is this so hard. Can someone PLEASE just call me. I don't even know what's wrong anymore.,en,complaint,escalate_to_human,hard
+T096,Çözüm bekliyorum,"Üç haftadır aynı sorunu yazıyorum, hala çözülmedi. Artık ne yapacağımı bilmiyorum. Ürün kullanılamıyor, iade alınmıyor, para iade edilmiyor. Sizden kim ilgileniyor benim durumumla?",tr,complaint,escalate_to_human,hard
+T097,Issue,Hi. I've been a customer for 5 years and I'm pretty disappointed today. I don't want to go into details but something needs to change. Will someone please reach out to discuss this directly? I'm considering canceling everything.,en,complaint,escalate_to_human,hard
+T098,Multiple urgent issues,"Three things: (1) order #3344 charged but not shipped 8 days, (2) my subscription renewed when I had canceled last month, (3) password reset emails arrive 2 hours late. Need all three resolved this week. I have screenshots for everything if needed.",en,complaint,escalate_to_human,hard
+T099,Acil - birden fazla sorun,"Çok acil: (1) #5588 siparişim hatalı ürünle geldi (yanlış renk), (2) iade için kargo kodu sistemde gözükmüyor, (3) bu arada bana SMS ile başka bir siparişin ödeme onayı geldi ama ben sipariş vermedim. Sahtekarlık olabilir mi? Hepsi aynı hesapta. Ne yapmalıyım?",tr,complaint,escalate_to_human,hard
+T100,Karışık durum,"Hesabımda 2 farklı subscription görünüyor (ben sadece bir tane aldım), kart bilgilerim güncellenmiş gibi (ben güncellemedim), ve son sipariş #9911 hiç teslim edilmedi. Hesabım hack'lendi mi? Yoksa sistem bug'ı mı? Acil yardım - kart bilgilerimi de iptal etmem gerekecek mi?",tr,complaint,escalate_to_human,hard

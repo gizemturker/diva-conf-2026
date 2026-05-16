@@ -1,0 +1,28 @@
+{
+  "pattern": "Pattern 3 - Pure Agent",
+  "model": "claude-haiku-4-5-20251001",
+  "total_tickets": 100,
+  "overall_accuracy": 46.0,
+  "by_tier": {
+    "easy": {
+      "total": 60,
+      "correct": 34,
+      "accuracy": 56.7
+    },
+    "medium": {
+      "total": 25,
+      "correct": 12,
+      "accuracy": 48.0
+    },
+    "hard": {
+      "total": 15,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "total_llm_calls": 348,
+  "total_tokens": 52712,
+  "avg_tokens_per_ticket": 527.0,
+  "avg_latency_sec": 18.36,
+  "total_runtime_sec": 1836.1
+}

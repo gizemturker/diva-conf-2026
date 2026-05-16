@@ -1,0 +1,101 @@
+id,predicted_intent,predicted_action,ground_truth_action,tier,intent,language,tokens,llm_calls,latency_sec,correct,error
+T001,,,route_to_shipping,easy,order_status,en,0,0,1.409,False,Connection error.
+T002,,,route_to_shipping,easy,order_status,tr,0,0,1.437,False,Connection error.
+T003,,,route_to_shipping,easy,order_status,en,0,0,1.16,False,Connection error.
+T004,,,route_to_shipping,easy,order_status,tr,0,0,1.33,False,Connection error.
+T005,,,route_to_shipping,easy,order_status,en,0,0,1.379,False,Connection error.
+T006,,,route_to_shipping,easy,order_status,tr,0,0,1.369,False,Connection error.
+T007,,,route_to_shipping,easy,order_status,en,0,0,1.224,False,Connection error.
+T008,,,route_to_general,easy,order_status,tr,0,0,1.285,False,Connection error.
+T009,,,route_to_shipping,easy,order_status,en,0,0,1.263,False,Connection error.
+T010,,,route_to_shipping,easy,order_status,en,0,0,1.309,False,Connection error.
+T011,,,route_to_returns,easy,refund_request,en,0,0,1.43,False,Connection error.
+T012,,,route_to_returns,easy,refund_request,tr,0,0,1.355,False,Connection error.
+T013,,,route_to_returns,easy,refund_request,en,0,0,1.332,False,Connection error.
+T014,,,route_to_returns,easy,refund_request,tr,0,0,1.378,False,Connection error.
+T015,,,route_to_returns,easy,refund_request,en,0,0,1.243,False,Connection error.
+T016,,,route_to_returns,easy,refund_request,tr,0,0,1.278,False,Connection error.
+T017,,,route_to_returns,easy,refund_request,en,0,0,1.222,False,Connection error.
+T018,refund_request,route_to_returns,route_to_returns,easy,refund_request,en,683,5,8.241,True,
+T019,refund_request,route_to_returns,route_to_returns,easy,refund_request,tr,838,5,7.044,True,
+T020,refund_request,route_to_returns,route_to_returns,easy,refund_request,en,688,5,5.72,True,
+T021,password_reset,route_to_technical,route_to_technical,easy,password_reset,en,692,5,4.633,True,
+T022,password_reset,route_to_general,route_to_technical,easy,password_reset,tr,928,5,5.968,False,
+T023,technical_support,route_to_technical,route_to_technical,easy,password_reset,en,710,5,65.344,True,
+T024,password_reset,route_to_general,route_to_technical,easy,password_reset,tr,810,5,5.999,False,
+T025,account_update,route_to_general,route_to_technical,easy,password_reset,en,706,5,5.446,False,
+T026,password_reset,route_to_general,route_to_technical,easy,password_reset,tr,845,5,6.078,False,
+T027,password_reset,route_to_general,route_to_technical,easy,password_reset,en,704,5,5.235,False,
+T028,password_reset,route_to_technical,route_to_technical,easy,password_reset,tr,863,5,8.117,True,
+T029,password_reset,route_to_technical,route_to_technical,easy,password_reset,en,663,5,5.655,True,
+T030,password_reset,route_to_technical,route_to_technical,easy,password_reset,tr,861,5,7.01,True,
+T031,product_inquiry,route_to_general,route_to_general,easy,product_inquiry,en,687,5,5.765,True,
+T032,product_inquiry,request_more_info,route_to_general,easy,product_inquiry,tr,811,5,56.812,False,
+T033,product_inquiry,route_to_general,route_to_general,easy,product_inquiry,en,637,5,12.502,True,
+T034,product_inquiry,route_to_general,route_to_general,easy,product_inquiry,tr,773,5,6.407,True,
+T035,product_inquiry,route_to_technical,route_to_general,easy,product_inquiry,en,646,5,4.727,False,
+T036,product_inquiry,route_to_general,route_to_general,easy,product_inquiry,tr,791,5,5.465,True,
+T037,product_inquiry,route_to_general,route_to_general,easy,product_inquiry,en,674,5,5.217,True,
+T038,product_inquiry,route_to_general,route_to_general,easy,product_inquiry,tr,832,5,6.371,True,
+T039,shipping_issue,route_to_shipping,route_to_shipping,easy,shipping_issue,en,696,5,5.544,True,
+T040,shipping_issue,route_to_shipping,route_to_shipping,easy,shipping_issue,tr,852,5,6.528,True,
+T041,shipping_issue,route_to_shipping,route_to_shipping,easy,shipping_issue,en,666,5,5.9,True,
+T042,shipping_issue,route_to_shipping,route_to_shipping,easy,shipping_issue,tr,868,5,65.211,True,
+T043,complaint,escalate_to_human,route_to_returns,easy,shipping_issue,en,669,5,5.009,False,
+T044,complaint,escalate_to_human,route_to_returns,easy,shipping_issue,tr,829,5,7.123,False,
+T045,shipping_issue,route_to_shipping,route_to_shipping,easy,shipping_issue,en,680,5,7.982,True,
+T046,shipping_issue,route_to_shipping,route_to_shipping,easy,shipping_issue,tr,822,5,100.011,True,
+T047,technical_support,route_to_technical,route_to_technical,easy,technical_support,en,678,5,5.252,True,
+T048,technical_support,route_to_technical,route_to_technical,easy,technical_support,tr,832,5,16.047,True,
+T049,technical_support,route_to_technical,route_to_technical,easy,technical_support,en,663,5,5.686,True,
+T050,technical_support,route_to_technical,route_to_technical,easy,technical_support,tr,854,5,8.907,True,
+T051,technical_support,route_to_technical,route_to_technical,easy,technical_support,en,661,5,5.316,True,
+T052,technical_support,route_to_technical,route_to_technical,easy,technical_support,tr,863,5,7.496,True,
+T053,technical_support,route_to_technical,route_to_technical,easy,technical_support,en,711,5,5.458,True,
+T054,account_update,route_to_general,route_to_general,easy,account_update,en,688,5,5.567,True,
+T055,account_update,route_to_general,route_to_general,easy,account_update,tr,844,5,7.918,True,
+T056,account_update,route_to_general,route_to_general,easy,account_update,en,742,5,4.366,True,
+T057,account_update,route_to_general,route_to_general,easy,account_update,tr,804,5,5.84,True,
+T058,account_update,route_to_billing,route_to_billing,easy,account_update,en,661,5,5.816,True,
+T059,account_update,route_to_general,route_to_general,easy,account_update,tr,811,5,7.13,True,
+T060,account_update,route_to_general,route_to_general,easy,account_update,en,694,5,6.288,True,
+T061,complaint,escalate_to_human,escalate_to_human,medium,refund_request,en,676,5,6.817,True,
+T062,refund_request,route_to_returns,escalate_to_human,medium,refund_request,tr,907,5,6.961,False,
+T063,billing_dispute,escalate_to_human,escalate_to_human,medium,billing_dispute,en,708,5,284.668,True,
+T064,order_status,route_to_shipping,escalate_to_human,medium,shipping_issue,tr,897,5,5.886,False,
+T065,refund_request,route_to_returns,escalate_to_human,medium,refund_request,en,729,5,16.706,False,
+T066,complaint,escalate_to_human,escalate_to_human,medium,complaint,tr,889,5,7.079,True,
+T067,technical_support,route_to_technical,escalate_to_human,medium,technical_support,en,728,5,5.596,False,
+T068,order_status,route_to_shipping,escalate_to_human,medium,order_status,tr,848,5,5.582,False,
+T069,billing_dispute,route_to_billing,escalate_to_human,medium,billing_dispute,en,685,5,5.653,False,
+T070,shipping_issue,route_to_shipping,escalate_to_human,medium,order_status,tr,888,5,6.365,False,
+T071,billing_dispute,escalate_to_human,route_to_billing,medium,billing_dispute,en,700,5,5.218,False,
+T072,billing_dispute,request_more_info,route_to_billing,medium,subscription_change,tr,848,5,6.437,False,
+T073,general_inquiry,request_more_info,escalate_to_human,medium,general_inquiry,en,650,5,96.309,False,
+T074,complaint,escalate_to_human,escalate_to_human,medium,complaint,tr,792,5,6.035,True,
+T075,technical_support,route_to_technical,escalate_to_human,medium,complaint,en,672,5,5.37,False,
+T076,complaint,escalate_to_human,escalate_to_human,medium,general_inquiry,tr,852,5,5.795,True,
+T077,complaint,escalate_to_human,escalate_to_human,medium,complaint,en,655,5,5.836,True,
+T078,shipping_issue,route_to_shipping,route_to_shipping,medium,shipping_issue,en,685,5,10.635,True,
+T079,refund_request,route_to_returns,route_to_returns,medium,refund_request,tr,826,5,9.777,True,
+T080,billing_dispute,route_to_billing,route_to_billing,medium,billing_dispute,en,693,5,5.768,True,
+T081,password_reset,route_to_technical,route_to_technical,medium,password_reset,tr,830,5,5.793,True,
+T082,general_inquiry,request_more_info,request_more_info,medium,general_inquiry,en,596,5,5.256,True,
+T083,complaint,request_more_info,request_more_info,medium,general_inquiry,tr,768,5,7.117,True,
+T084,refund_request,route_to_returns,request_more_info,medium,refund_request,en,634,5,6.186,False,
+T085,refund_request,route_to_returns,request_more_info,medium,refund_request,tr,713,5,19.025,False,
+T086,shipping_issue,route_to_shipping,escalate_to_human,hard,shipping_issue,mixed,908,5,7.647,False,
+T087,refund_request,,escalate_to_human,hard,complaint,mixed,505,3,692.965,False,Connection error.
+T088,,,escalate_to_human,hard,shipping_issue,mixed,0,0,1.242,False,Connection error.
+T089,,,escalate_to_human,hard,subscription_change,mixed,0,0,1.402,False,Connection error.
+T090,,,escalate_to_human,hard,complaint,en,0,0,1.454,False,Connection error.
+T091,,,escalate_to_human,hard,complaint,tr,0,0,1.25,False,Connection error.
+T092,,,escalate_to_human,hard,order_status,en,0,0,1.383,False,Connection error.
+T093,,,escalate_to_human,hard,refund_request,en,0,0,1.196,False,Connection error.
+T094,,,escalate_to_human,hard,refund_request,tr,0,0,1.254,False,Connection error.
+T095,,,escalate_to_human,hard,complaint,en,0,0,1.219,False,Connection error.
+T096,,,escalate_to_human,hard,complaint,tr,0,0,1.34,False,Connection error.
+T097,,,escalate_to_human,hard,complaint,en,0,0,1.392,False,Connection error.
+T098,,,escalate_to_human,hard,complaint,en,0,0,1.219,False,Connection error.
+T099,,,escalate_to_human,hard,complaint,tr,0,0,1.327,False,Connection error.
+T100,,,escalate_to_human,hard,complaint,tr,0,0,1.396,False,Connection error.

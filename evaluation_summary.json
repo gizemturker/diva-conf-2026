@@ -1,0 +1,34 @@
+{
+  "agent": {
+    "stack": "agent",
+    "total": 100,
+    "easy_success": 41,
+    "easy_total": 60,
+    "easy_rate": 68.33333333333333,
+    "medium_success": 7,
+    "medium_total": 25,
+    "medium_rate": 28.000000000000004,
+    "hard_success": 5,
+    "hard_total": 15,
+    "hard_rate": 33.33333333333333,
+    "overall_success": 53,
+    "overall_rate": 53.0
+  },
+  "workflow": {
+    "stack": "workflow",
+    "total": 100,
+    "easy_success": 46,
+    "easy_total": 60,
+    "easy_rate": 76.66666666666667,
+    "medium_success": 12,
+    "medium_total": 25,
+    "medium_rate": 48.0,
+    "hard_success": 15,
+    "hard_total": 15,
+    "hard_rate": 100.0,
+    "overall_success": 73,
+    "overall_rate": 73.0
+  },
+  "agent_llm_calls": 500,
+  "workflow_llm_calls": 141
+}

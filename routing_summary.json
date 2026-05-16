@@ -1,0 +1,28 @@
+{
+  "pattern": "Pattern 2 - Routing",
+  "model": "claude-haiku-4-5-20251001",
+  "total_tickets": 100,
+  "overall_accuracy": 66.0,
+  "by_tier": {
+    "easy": {
+      "total": 60,
+      "correct": 42,
+      "accuracy": 70.0
+    },
+    "medium": {
+      "total": 25,
+      "correct": 12,
+      "accuracy": 48.0
+    },
+    "hard": {
+      "total": 15,
+      "correct": 12,
+      "accuracy": 80.0
+    }
+  },
+  "total_llm_calls": 200,
+  "total_tokens": 37187,
+  "avg_tokens_per_ticket": 372.0,
+  "avg_latency_sec": 1.84,
+  "total_runtime_sec": 183.6
+}
